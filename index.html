@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Respeito Não Tem Idade — Conscientização sobre a Pessoa Idosa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2A1E33;
+    --violet-deep:#4F2A66;
+    --violet:#7A4C96;
+    --violet-soft:#B98FCB;
+    --lilac-tint:#F2E9F6;
+    --cream:#FBF7F1;
+    --gold:#C08A2E;
+    --gold-soft:#EAD9B4;
+    --line:#DCCBE6;
+    --white:#FFFFFF;
+    --max:1120px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Source Sans 3', sans-serif;
+    font-size:19px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    color:var(--violet-deep);
+    line-height:1.15;
+    margin:0 0 0.5em 0;
+    font-weight:600;
+  }
+
+  a{color:var(--violet-deep);}
+  a:focus-visible, button:focus-visible, .btn:focus-visible{
+    outline:3px solid var(--gold);
+    outline-offset:3px;
+  }
+
+  img{max-width:100%;display:block;}
+
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 28px;}
+
+  /* ---------- Skip link ---------- */
+  .skip-link{
+    position:absolute; left:-999px; top:auto;
+    background:var(--violet-deep); color:#fff; padding:12px 20px;
+    border-radius:8px; z-index:200;
+  }
+  .skip-link:focus{ left:20px; top:20px; }
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    background:var(--violet-deep);
+    color:#fff;
+    font-size:16px;
+    padding:10px 0;
+  }
+  .topbar .wrap{
+    display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;
+  }
+  .topbar strong{color:var(--gold-soft);}
+  .topbar-call{
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(255,255,255,0.12);
+    padding:6px 14px; border-radius:999px;
+    font-weight:600;
+  }
+
+  /* ---------- Header / Nav ---------- */
+  header.site{
+    background:var(--cream);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:18px; padding-bottom:18px; gap:20px; flex-wrap:wrap;
+  }
+  .brand{
+    display:flex; align-items:center; gap:12px;
+    font-family:'Fraunces', serif; font-weight:600; font-size:22px; color:var(--violet-deep);
+  }
+  .brand .mark{ width:34px; height:34px; flex:none; }
+  nav.links{ display:flex; gap:28px; flex-wrap:wrap; font-size:17px; }
+  nav.links a{ text-decoration:none; color:var(--ink); font-weight:600; border-bottom:2px solid transparent; padding-bottom:2px;}
+  nav.links a:hover{ border-bottom-color:var(--gold); }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    padding:76px 0 96px;
+    background:
+      radial-gradient(600px 300px at 85% -10%, var(--lilac-tint), transparent 70%),
+      var(--cream);
+  }
+  .hero .wrap{
+    display:grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap:56px;
+    align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    font-size:15px; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--violet-deep); font-weight:700;
+    background:var(--lilac-tint);
+    border:1px solid var(--line);
+    padding:8px 16px; border-radius:999px;
+    margin-bottom:22px;
+  }
+  .eyebrow .dot{ width:9px;height:9px;border-radius:50%; background:var(--gold);}
+  .hero h1{
+    font-size:clamp(38px, 5vw, 58px);
+    max-width:15ch;
+  }
+  .hero h1 em{
+    font-style:italic; color:var(--gold);
+  }
+  .hero p.lede{
+    font-size:21px; max-width:46ch; color:#4A3B54; margin:22px 0 34px;
+  }
+  .hero-actions{ display:flex; gap:16px; flex-wrap:wrap; }
+
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:'Source Sans 3', sans-serif;
+    font-weight:700; font-size:18px;
+    padding:16px 28px; border-radius:12px;
+    text-decoration:none;
+    border:2px solid transparent;
+    cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{ transform:translateY(-2px); }
+  .btn-primary{
+    background:var(--gold); color:var(--ink);
+    box-shadow:0 10px 24px -8px rgba(192,138,46,0.55);
+  }
+  .btn-ghost{
+    background:transparent; color:var(--violet-deep); border-color:var(--violet-deep);
+  }
+
+  .hero-flower{
+    justify-self:center;
+  }
+
+  /* Flower signature motif */
+  .flower-signature{ width:100%; max-width:340px; height:auto; }
+  .flower-signature .petal{ fill:var(--violet); }
+  .flower-signature .petal:nth-child(odd){ fill:var(--violet-soft); }
+  .flower-signature .center{ fill:var(--gold); }
+
+  /* ---------- Divider (flower motif) ---------- */
+  .divider{
+    display:flex; align-items:center; justify-content:center;
+    gap:14px; margin:0; padding:52px 0 18px;
+  }
+  .divider .stem{ height:1px; width:64px; background:var(--line); }
+  .divider svg{ width:26px; height:26px; }
+
+  /* ---------- Section shell ---------- */
+  section{ padding:34px 0 70px; }
+  .section-head{ text-align:center; max-width:680px; margin:0 auto 48px; }
+  .section-head h2{ font-size:clamp(28px,3.4vw,38px); }
+  .section-head p{ font-size:19px; color:#4A3B54; }
+
+  .section-alt{ background:var(--white); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .section-deep{ background:var(--violet-deep); color:#F3E9F8; }
+  .section-deep h2, .section-deep h3{ color:#fff; }
+  .section-deep .section-head p{ color:#DCC5E8; }
+
+  /* ---------- Card grid: tipos de violência ---------- */
+  .grid-cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+  }
+  .card{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:28px 26px;
+  }
+  .card .num{
+    font-family:'Fraunces',serif; font-size:15px; font-weight:600;
+    color:var(--gold); letter-spacing:.05em; text-transform:uppercase;
+    margin-bottom:10px; display:block;
+  }
+  .card h3{ font-size:22px; margin-bottom:10px; }
+  .card p{ margin:0; font-size:17px; color:#4A3B54; }
+
+  /* ---------- Sinais de alerta: checklist ---------- */
+  .signals{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px 40px;
+  }
+  .signal{
+    display:flex; gap:16px; align-items:flex-start;
+    padding:18px 0; border-bottom:1px solid var(--line);
+  }
+  .signal svg{ flex:none; width:26px; height:26px; margin-top:2px; }
+  .signal p{ margin:0; font-size:18px; }
+  .signal strong{ display:block; font-size:18px; margin-bottom:2px; color:var(--violet-deep); }
+
+  /* ---------- Stats ---------- */
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:28px;
+    text-align:center;
+  }
+  .stat .figure{
+    font-family:'Fraunces',serif; font-weight:700;
+    font-size:clamp(40px,5vw,58px);
+    color:var(--gold-soft);
+  }
+  .stat p{ font-size:17px; color:#DCC5E8; max-width:26ch; margin:8px auto 0; }
+  .stats-source{
+    text-align:center; font-size:14px; color:#C7ADD6; margin-top:36px;
+  }
+
+  /* ---------- Como denunciar: steps ---------- */
+  .steps{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:22px;
+  }
+  .step{ position:relative; padding:30px 22px; background:var(--lilac-tint); border-radius:16px; }
+  .step .step-num{
+    font-family:'Fraunces',serif; font-weight:700; font-size:34px;
+    color:var(--violet-soft); display:block; margin-bottom:12px;
+  }
+  .step h3{ font-size:19px; margin-bottom:8px; }
+  .step p{ margin:0; font-size:16px; color:#4A3B54; }
+
+  .contact-band{
+    margin-top:44px;
+    display:flex; flex-wrap:wrap; gap:20px;
+    justify-content:center;
+  }
+  .contact-pill{
+    display:flex; align-items:center; gap:14px;
+    background:var(--white); border:1px solid var(--line);
+    border-radius:14px; padding:18px 24px; min-width:240px;
+  }
+  .contact-pill .label{ font-size:14px; text-transform:uppercase; letter-spacing:.05em; color:var(--violet); font-weight:700;}
+  .contact-pill .value{ font-family:'Fraunces',serif; font-size:24px; font-weight:600; color:var(--ink);}
+
+  /* ---------- Direitos ---------- */
+  .rights{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:22px;
+  }
+  .right-item{
+    display:flex; gap:16px; padding:22px; background:var(--white);
+    border:1px solid var(--line); border-radius:14px;
+  }
+  .right-item .icon{ flex:none; width:30px; height:30px; }
+  .right-item h3{ font-size:18px; margin-bottom:6px; }
+  .right-item p{ margin:0; font-size:16px; color:#4A3B54; }
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--ink); color:#DCC9E6;
+    padding:52px 0 32px; font-size:15px;
+  }
+  footer .wrap{
+    display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:40px;
+  }
+  footer h4{ color:#fff; font-family:'Fraunces',serif; font-size:18px; margin:0 0 14px;}
+  footer ul{ list-style:none; padding:0; margin:0; }
+  footer li{ margin-bottom:8px; }
+  footer a{ color:#DCC9E6; text-decoration:none; }
+  footer a:hover{ color:#fff; text-decoration:underline; }
+  .footer-base{
+    max-width:var(--max); margin:36px auto 0; padding:20px 28px 0;
+    border-top:1px solid rgba(255,255,255,0.12);
+    font-size:13.5px; color:#9C82AC;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:900px){
+    .hero .wrap{ grid-template-columns:1fr; text-align:left; }
+    .hero-flower{ justify-self:start; max-width:220px; }
+    .grid-cards{ grid-template-columns:1fr; }
+    .signals{ grid-template-columns:1fr; }
+    .stats{ grid-template-columns:1fr; }
+    .steps{ grid-template-columns:1fr 1fr; }
+    .rights{ grid-template-columns:1fr; }
+    footer .wrap{ grid-template-columns:1fr; gap:28px; }
+    nav.links{ display:none; }
+  }
+  @media (max-width:520px){
+    body{ font-size:18px; }
+    .steps{ grid-template-columns:1fr; }
+    .topbar .wrap{ flex-direction:column; align-items:flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>🟣 <strong>Junho Violeta</strong> — mês de conscientização sobre a violência contra a pessoa idosa</span>
+    <span class="topbar-call">📞 Denúncia: Disque 100 — gratuito e sigiloso, 24h</span>
+  </div>
+</div>
+
+<header class="site">
+  <nav class="wrap">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 40 40" fill="none">
+        <circle cx="20" cy="20" r="19" fill="#F2E9F6" stroke="#B98FCB"/>
+        <path d="M20 10c2 3 2 6 0 8-2-2-2-5 0-8Z" fill="#7A4C96"/>
+        <path d="M20 30c-2-3-2-6 0-8 2 2 2 5 0 8Z" fill="#7A4C96"/>
+        <path d="M10 20c3-2 6-2 8 0-2 2-5 2-8 0Z" fill="#7A4C96"/>
+        <path d="M30 20c-3-2-6-2-8 0 2 2 5 2 8 0Z" fill="#7A4C96"/>
+        <circle cx="20" cy="20" r="3" fill="#C08A2E"/>
+      </svg>
+      Respeito Não Tem Idade
+    </div>
+    <div class="links" role="navigation" aria-label="Navegação principal">
+      <a href="#tipos">Tipos de violência</a>
+      <a href="#sinais">Sinais de alerta</a>
+      <a href="#numeros">Números</a>
+      <a href="#denunciar">Como denunciar</a>
+      <a href="#direitos">Direitos</a>
+    </div>
+  </nav>
+</header>
+
+<main id="conteudo">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> 15 de junho · Dia Mundial de Conscientização</span>
+        <h1>Envelhecer é um direito. <em>Ser respeitado</em> também.</h1>
+        <p class="lede">
+          Todos os anos, o país envelhece mais rápido — e junto cresce a urgência de proteger quem já viveu tanto.
+          O Junho Violeta existe para que ninguém precise sofrer em silêncio, e para lembrar que cuidar da pessoa
+          idosa é responsabilidade de toda a sociedade.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#denunciar">Como fazer uma denúncia</a>
+          <a class="btn btn-ghost" href="#sinais">Reconhecer os sinais</a>
+        </div>
+      </div>
+      <div class="hero-flower">
+        <svg class="flower-signature" viewBox="0 0 300 300" fill="none">
+          <g transform="translate(150,150)">
+            <ellipse class="petal" cx="0" cy="-72" rx="34" ry="72" transform="rotate(0)"/>
+            <ellipse class="petal" cx="0" cy="-72" rx="34" ry="72" transform="rotate(45)"/>
+            <ellipse class="petal" cx="0" cy="-72" rx="34" ry="72" transform="rotate(90)"/>
+            <ellipse class="petal" cx="0" cy="-72" rx="34" ry="72" transform="rotate(135)"/>
+            <ellipse class="petal" cx="0" cy="-72" rx="34" ry="72" transform="rotate(180)"/>
+            <ellipse class="petal" cx="0" cy="-72" rx="34" ry="72" transform="rotate(225)"/>
+            <ellipse class="petal" cx="0" cy="-72" rx="34" ry="72" transform="rotate(270)"/>
+            <ellipse class="petal" cx="0" cy="-72" rx="34" ry="72" transform="rotate(315)"/>
+            <circle class="center" r="26"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true">
+    <span class="stem"></span>
+    <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" fill="#C08A2E"/></svg>
+    <span class="stem"></span>
+  </div>
+
+  <!-- TIPOS DE VIOLÊNCIA -->
+  <section id="tipos">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>A violência tem várias formas</h2>
+        <p>Nem sempre deixa marcas visíveis. Reconhecer os diferentes tipos é o primeiro passo para agir.</p>
+      </div>
+      <div class="grid-cards">
+        <div class="card">
+          <span class="num">01</span>
+          <h3>Física</h3>
+          <p>Qualquer ato que cause dor, lesão ou sofrimento corporal — empurrões, tapas, contenção indevida ou uso de força.</p>
+        </div>
+        <div class="card">
+          <span class="num">02</span>
+          <h3>Psicológica</h3>
+          <p>Humilhações, ameaças, xingamentos, isolamento forçado ou tratamento como "peso" para a família.</p>
+        </div>
+        <div class="card">
+          <span class="num">03</span>
+          <h3>Financeira e patrimonial</h3>
+          <p>Uso indevido de bens, aposentadoria ou cartões sem autorização, e pressão para assinar documentos.</p>
+        </div>
+        <div class="card">
+          <span class="num">04</span>
+          <h3>Negligência</h3>
+          <p>Deixar de oferecer alimentação, higiene, medicamentos ou cuidados médicos necessários.</p>
+        </div>
+        <div class="card">
+          <span class="num">05</span>
+          <h3>Abandono</h3>
+          <p>Ausência de suporte de familiares ou instituições responsáveis pelo cuidado da pessoa idosa.</p>
+        </div>
+        <div class="card">
+          <span class="num">06</span>
+          <h3>Etarismo</h3>
+          <p>Discriminação pela idade — piadas, exclusão de decisões ou negação de oportunidades por "ser velho".</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SINAIS DE ALERTA -->
+  <section id="sinais" class="section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Sinais que merecem atenção</h2>
+        <p>Mudanças de comportamento costumam aparecer antes de qualquer relato. Vizinhos, familiares e profissionais de saúde podem notar primeiro.</p>
+      </div>
+      <div class="signals">
+        <div class="signal">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#7A4C96" stroke-width="2"/><path d="M12 7v6M12 16h.01" stroke="#7A4C96" stroke-width="2" stroke-linecap="round"/></svg>
+          <p><strong>Isolamento repentino</strong>Parou de frequentar a igreja, grupos ou visitas que antes fazia parte da rotina.</p>
+        </div>
+        <div class="signal">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#7A4C96" stroke-width="2"/><path d="M12 7v6M12 16h.01" stroke="#7A4C96" stroke-width="2" stroke-linecap="round"/></svg>
+          <p><strong>Emagrecimento ou falta de higiene</strong>Podem indicar negligência nos cuidados básicos do dia a dia.</p>
+        </div>
+        <div class="signal">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#7A4C96" stroke-width="2"/><path d="M12 7v6M12 16h.01" stroke="#7A4C96" stroke-width="2" stroke-linecap="round"/></svg>
+          <p><strong>Medo de um cuidador específico</strong>Mudança de comportamento na presença de determinada pessoa.</p>
+        </div>
+        <div class="signal">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#7A4C96" stroke-width="2"/><path d="M12 7v6M12 16h.01" stroke="#7A4C96" stroke-width="2" stroke-linecap="round"/></svg>
+          <p><strong>Movimentações financeiras estranhas</strong>Saques incomuns, contas não pagas ou bens vendidos sem explicação.</p>
+        </div>
+        <div class="signal">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#7A4C96" stroke-width="2"/><path d="M12 7v6M12 16h.01" stroke="#7A4C96" stroke-width="2" stroke-linecap="round"/></svg>
+          <p><strong>Perda da vontade de viver</strong>Tristeza persistente, desânimo ou fala de se sentir um estorvo.</p>
+        </div>
+        <div class="signal">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#7A4C96" stroke-width="2"/><path d="M12 7v6M12 16h.01" stroke="#7A4C96" stroke-width="2" stroke-linecap="round"/></svg>
+          <p><strong>Machucados sem explicação clara</strong>Hematomas, quedas frequentes ou justificativas que não coincidem.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NÚMEROS -->
+  <section id="numeros" class="section-deep">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Um problema que cresce junto com o Brasil</h2>
+        <p>O país envelhece rápido, e os registros de violação de direitos acompanham esse ritmo.</p>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="figure">+34 mi</div>
+          <p>brasileiros com 60 anos ou mais — um salto de mais de 50% em pouco mais de uma década.</p>
+        </div>
+        <div class="stat">
+          <div class="figure">1 em 6</div>
+          <p>pessoas idosas relatou algum tipo de abuso em levantamentos recentes.</p>
+        </div>
+        <div class="stat">
+          <div class="figure">+50%</div>
+          <p>das denúncias registradas envolvem o próprio ambiente doméstico da vítima.</p>
+        </div>
+      </div>
+      <p class="stats-source">Fontes: IBGE, Ouvidoria Nacional de Direitos Humanos (Disque 100) e reportagens sobre a campanha Junho Violeta, 2024–2026.</p>
+    </div>
+  </section>
+
+  <!-- COMO DENUNCIAR -->
+  <section id="denunciar">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Viu, desconfiou ou viveu isso? Aja.</h2>
+        <p>Denunciar não é se meter na vida de ninguém — é proteger uma vida.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">01</span>
+          <h3>Observe com calma</h3>
+          <p>Anote datas, comportamentos e o que foi visto ou ouvido, sem confrontar diretamente o suspeito.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">02</span>
+          <h3>Ligue para o Disque 100</h3>
+          <p>Canal gratuito, sigiloso e disponível 24h, todos os dias da semana, inclusive feriados.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">03</span>
+          <h3>Emergência? Ligue 190</h3>
+          <p>Em caso de risco imediato à vida ou integridade física, acione a Polícia Militar.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">04</span>
+          <h3>Procure a rede de apoio</h3>
+          <p>Conselhos do Idoso, Ministério Público e Delegacias especializadas também recebem denúncias.</p>
+        </div>
+      </div>
+      <div class="contact-band">
+        <div class="contact-pill">
+          <div>
+            <span class="label">Disque</span>
+            <div class="value">100</div>
+          </div>
+        </div>
+        <div class="contact-pill">
+          <div>
+            <span class="label">WhatsApp / Telegram</span>
+            <div class="value">(61) 99611-0100</div>
+          </div>
+        </div>
+        <div class="contact-pill">
+          <div>
+            <span class="label">Emergência</span>
+            <div class="value">190</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIREITOS -->
+  <section id="direitos" class="section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>O que o Estatuto do Idoso garante</h2>
+        <p>A Lei nº 10.741/2003 protege pessoas com 60 anos ou mais em todo o território nacional.</p>
+      </div>
+      <div class="rights">
+        <div class="right-item">
+          <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4Z" stroke="#7A4C96" stroke-width="2"/></svg>
+          <div>
+            <h3>Prioridade no atendimento</h3>
+            <p>Em serviços públicos, bancos, filas e atendimentos de saúde, com preferência sobre os demais.</p>
+          </div>
+        </div>
+        <div class="right-item">
+          <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4Z" stroke="#7A4C96" stroke-width="2"/></svg>
+          <div>
+            <h3>Direito à vida digna</h3>
+            <p>Alimentação, saúde, moradia e lazer devem ser garantidos pela família, sociedade e Estado.</p>
+          </div>
+        </div>
+        <div class="right-item">
+          <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4Z" stroke="#7A4C96" stroke-width="2"/></svg>
+          <div>
+            <h3>Proteção contra abusos</h3>
+            <p>Violência, negligência e discriminação por idade são consideradas infrações com previsão de punição.</p>
+          </div>
+        </div>
+        <div class="right-item">
+          <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4Z" stroke="#7A4C96" stroke-width="2"/></svg>
+          <div>
+            <h3>Autonomia e participação</h3>
+            <p>Direito de decidir sobre a própria vida, ser ouvido e participar de decisões que o afetam.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true">
+    <span class="stem"></span>
+    <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" fill="#C08A2E"/></svg>
+    <span class="stem"></span>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>Respeito Não Tem Idade</h4>
+      <p style="max-width:38ch; color:#B99FC8;">
+        Um espaço de conscientização sobre a proteção, os direitos e a dignidade da pessoa idosa,
+        em apoio à campanha Junho Violeta.
+      </p>
+    </div>
+    <div>
+      <h4>Canais de apoio</h4>
+      <ul>
+        <li>Disque 100 — 24h, gratuito e sigiloso</li>
+        <li>Emergência: 190</li>
+        <li>WhatsApp/Telegram: (61) 99611-0100</li>
+        <li>Conselho Municipal do Idoso da sua cidade</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Navegação</h4>
+      <ul>
+        <li><a href="#tipos">Tipos de violência</a></li>
+        <li><a href="#sinais">Sinais de alerta</a></li>
+        <li><a href="#numeros">Números</a></li>
+        <li><a href="#direitos">Direitos garantidos</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-base">
+    Site educativo e informativo. Em caso de emergência, ligue 190. Para denúncias, ligue 100.
+  </div>
+</footer>
+
+</body>
+</html>
